@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700&display=swap");
 :root{--bg:#f3eeff;--card:#fff;--ink:#2b2149;--pink:#ff8fc4;--mint:#8ee6c9;--sky:#9fd4ff;--butter:#ffe483;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1633;--card:#2b2349;--ink:#f3eeff;color-scheme:dark}}
 *{box-sizing:border-box}
@@ -57,10 +57,12 @@ footer{text-align:center;padding:1.8rem 1rem;margin-top:3rem;background:var(--ca
 @media (max-width:720px) and (prefers-reduced-motion:no-preference){
   .folds .links{transition:translate .3s steps(6),visibility .3s}
 }
-#count{position:relative;isolation:isolate;display:grid;place-content:center;width:13rem;aspect-ratio:1;padding:2.8rem;margin:1rem auto;background:none;box-shadow:none;font-size:1.8rem;line-height:1.1;transform:rotate(-6deg);filter:drop-shadow(7px 7px 0 var(--pink))}
+#count{position:relative;display:table;margin:2rem auto;padding:1rem 2rem;background:var(--butter);color:#2b2149;font-size:1.6rem;line-height:1.3}
+#count b{display:block;margin-bottom:.3rem;font:400 clamp(2.8rem,12vw,4rem)/1.2 "Press Start 2P",monospace;color:#fff;text-shadow:4px 4px 0 var(--pink),7px 7px 0 #2b2149}
 #count:empty{display:none}
-#count::before,#count::after{content:"";position:absolute;inset:0;z-index:-1;background:#2b2149;clip-path:polygon(50.0% 0.0%,59.3% 15.2%,73.0% 10.2%,75.5% 24.5%,93.3% 25.0%,84.8% 40.7%,97.0% 50.0%,84.8% 59.3%,93.3% 75.0%,75.5% 75.5%,72.5% 89.0%,59.3% 84.8%,50.0% 100.0%,40.7% 84.8%,26.5% 90.7%,24.5% 75.5%,7.6% 74.5%,15.2% 59.3%,4.0% 50.0%,15.2% 40.7%,6.7% 25.0%,24.5% 24.5%,26.5% 9.3%,40.7% 15.2%)}
-#count::after{inset:6px;background:radial-gradient(circle,#fff 8%,var(--butter) 48%)}
+#count::before,#count::after{content:"✦";position:absolute;font-size:2rem;line-height:1;color:#fff;text-shadow:2px 2px 0 #2b2149}
+#count::before{top:-1.2rem;left:-1.2rem}
+#count::after{bottom:-1.2rem;right:-1.2rem}
 .hero{background:radial-gradient(#fff9 20%,transparent 22%) 0 0/16px 16px,linear-gradient(var(--sky) 0 55%,#c8e7ff 55% 72%,var(--mint) 72%)}
 
 @media (prefers-reduced-motion:no-preference){
@@ -70,8 +72,9 @@ footer{text-align:center;padding:1.8rem 1rem;margin-top:3rem;background:var(--ca
   main>:nth-child(n+4){animation-delay:.24s}
   .hero{animation:dots 3s linear infinite}
   .hero h1{animation:pop .7s cubic-bezier(.2,1.6,.4,1) .15s backwards}
-  #count{animation:slam .6s cubic-bezier(.2,1.7,.4,1) .4s backwards,throb 1.6s ease-in-out 1s infinite}
-  #count::before,#count::after{animation:boil .5s steps(1) infinite}
+  #count{animation:slam .6s cubic-bezier(.2,1.7,.4,1) .4s backwards,hop 1.4s steps(3) 1s infinite}
+  #count::before,#count::after{animation:twinkle .9s steps(2) infinite}
+  #count::after{animation-delay:.45s}
   article,details,.btn,nav a{transition:transform .2s,background-color .2s}
   article:hover{transform:translateY(-6px) rotate(-.5deg)}
   details:hover{transform:translateX(6px)}
@@ -83,5 +86,5 @@ footer{text-align:center;padding:1.8rem 1rem;margin-top:3rem;background:var(--ca
 @keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
 @keyframes dots{to{background-position:16px 16px,0 0}}
 @keyframes slam{from{opacity:0;transform:scale(3) rotate(25deg)}}
-@keyframes throb{50%{transform:rotate(-3deg) scale(1.08)}}
-@keyframes boil{50%{transform:rotate(5deg) scale(.97)}}
+@keyframes hop{50%{translate:0 -8px}}
+@keyframes twinkle{50%{transform:scale(.5) rotate(45deg)}}
