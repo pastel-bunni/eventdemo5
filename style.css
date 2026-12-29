@@ -26,3 +26,26 @@ input,select{display:block;width:100%;max-width:24rem;font:inherit;padding:.6rem
 details{background:var(--card);padding:1rem;margin-bottom:.6rem;border-radius:.4rem}
 summary{font-weight:700;cursor:pointer}
 footer{text-align:center;background:var(--navy);color:#fff;padding:2rem 1rem;margin-top:3rem}
+
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main{width:100%;flex:1 0 auto}
+
+@media (prefers-reduced-motion:no-preference){
+  main>*{animation:rise .5s ease-out backwards}
+  main>:nth-child(2){animation-delay:.08s}
+  main>:nth-child(3){animation-delay:.16s}
+  main>:nth-child(n+4){animation-delay:.24s}
+  .hero h1{animation:pop .7s cubic-bezier(.2,1.6,.4,1) .15s backwards}
+  .hero{animation:dots 3s linear infinite}
+  article,details,.btn,nav a{transition:transform .2s,box-shadow .2s,background-color .2s}
+  article:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 10px 20px #0004}
+  details:hover{transform:translateX(6px)}
+  details[open] p{animation:rise .3s ease-out}
+  .btn:hover{transform:scale(1.07)}
+  nav a:hover{transform:translateY(-2px)}
+}
+nav a:hover{background:#fff2}
+nav a[aria-current]:hover{background:var(--red)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
+@keyframes dots{to{background-position:16px 16px,0 0}}
