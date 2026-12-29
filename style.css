@@ -15,7 +15,6 @@ nav a{text-decoration:none;font-size:1.1rem;padding:.4rem .7rem}
 nav a:hover{background:var(--sky);color:#2b2149}
 nav a[aria-current]{background:var(--pink);color:#2b2149}
 
-/* stepped pixel corners */
 article,details,.scroll,.btn,.hero,.menu,#count{box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink)}
 
 .hero{text-align:center;padding:3rem 1rem;margin:4px;color:#2b2149;background:linear-gradient(var(--sky) 0 55%,#c8e7ff 55% 72%,var(--mint) 72%)}
