@@ -19,6 +19,9 @@ document.querySelectorAll('form').forEach(form => form.addEventListener('submit'
 }));
 
 const nav = document.querySelector('nav');
+const links = document.createElement('div');
+links.className = 'links';
+links.append(...nav.children);
 const menu = document.createElement('button');
 menu.type = 'button';
 menu.className = 'menu';
@@ -28,7 +31,8 @@ const setMenu = open => {
   menu.textContent = open ? 'Close' : 'Menu';
 };
 nav.classList.add('folds');
-nav.prepend(menu);
+nav.append(menu, links);
 setMenu(false);
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('click', e => { if (!e.target.closest('nav')) setMenu(false); });
