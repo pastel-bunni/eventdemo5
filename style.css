@@ -47,11 +47,15 @@ footer{text-align:center;padding:1.8rem 1rem;margin-top:3rem;background:var(--ca
 :focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 
 .menu{display:none}
+.links{display:contents}
 @media (max-width:720px){
-  .menu{display:block;margin:4px 4px 4px auto;padding:.3rem 1rem;background:var(--butter);color:#2b2149;border:0;font-size:1.2rem;cursor:pointer}
-  nav.folds{flex-direction:column;flex-wrap:nowrap}
-  nav.folds a{display:none;text-align:center}
-  nav.folds.open a{display:block}
+  nav.folds{justify-content:flex-end}
+  .menu{display:block;position:relative;z-index:2;margin:4px;padding:.3rem 1rem;background:var(--butter);color:#2b2149;border:0;font-size:1.2rem;cursor:pointer}
+  .folds .links{position:fixed;z-index:1;top:0;bottom:0;right:0;width:min(17rem,80vw);display:flex;flex-direction:column;gap:.5rem;padding:5rem 1.2rem 1.2rem;overflow-y:auto;background:var(--card);border-left:4px solid var(--ink);translate:105% 0;visibility:hidden}
+  .folds.open .links{translate:0 0;visibility:visible}
+}
+@media (max-width:720px) and (prefers-reduced-motion:no-preference){
+  .folds .links{transition:translate .3s steps(6),visibility .3s}
 }
 @media (prefers-reduced-motion:no-preference){
   #count{animation:hop 1.2s steps(2) infinite}
