@@ -50,6 +50,7 @@ nav a[aria-current]:hover{background:var(--red)}
 @keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
 @keyframes dots{to{background-position:16px 16px,0 0}}
 
+/* comic book look */
 :root{--line:#17152b;--sky:#3ec1f3}
 @media (prefers-color-scheme:dark){:root{--line:#8d88bd}}
 body{background:radial-gradient(#8883 1.2px,transparent 1.6px) 0 0/14px 14px,var(--bg)}
@@ -58,7 +59,16 @@ h1,h2{letter-spacing:.06em}
 main>h1,main>h2{display:table;background:var(--yellow);color:#17152b;border:3px solid var(--line);box-shadow:5px 5px 0 var(--red);padding:.15em .6em .05em;transform:rotate(-1.5deg)}
 .hero{border:4px solid var(--line);border-radius:0;box-shadow:10px 10px 0 var(--red);background:radial-gradient(#fff2 20%,transparent 22%) 0 0/16px 16px,repeating-conic-gradient(from 0deg at 50% 40%,#2b2756 0 7deg,#17152b 7deg 14deg)}
 .hero h1{-webkit-text-stroke:3px #000;paint-order:stroke fill;transform:rotate(-3deg)}
-#count{display:grid;place-items:center;width:11rem;aspect-ratio:1;margin:1rem auto;padding:2rem;background:var(--yellow);color:#17152b;font:1.7rem/1.05 Bangers,sans-serif;clip-path:polygon(50% 0,61% 15%,79% 7%,80% 27%,100% 32%,86% 48%,98% 65%,78% 69%,76% 91%,59% 82%,47% 100%,36% 83%,17% 91%,18% 70%,0 63%,13% 48%,2% 30%,22% 27%,23% 8%,40% 16%)}
+#count{position:relative;isolation:isolate;display:grid;place-content:center;width:13rem;aspect-ratio:1;margin:1rem auto;padding:2.8rem;color:#17152b;font:2rem/1 Bangers,sans-serif;letter-spacing:.05em;transform:rotate(-6deg);filter:drop-shadow(7px 7px 0 var(--red))}
+#count::before,#count::after{content:"";position:absolute;inset:0;z-index:-1;background:#000;clip-path:polygon(50.0% 0.0%,59.3% 15.2%,73.0% 10.2%,75.5% 24.5%,93.3% 25.0%,84.8% 40.7%,97.0% 50.0%,84.8% 59.3%,93.3% 75.0%,75.5% 75.5%,72.5% 89.0%,59.3% 84.8%,50.0% 100.0%,40.7% 84.8%,26.5% 90.7%,24.5% 75.5%,7.6% 74.5%,15.2% 59.3%,4.0% 50.0%,15.2% 40.7%,6.7% 25.0%,24.5% 24.5%,26.5% 9.3%,40.7% 15.2%)}
+#count::after{inset:6px;background:radial-gradient(#ff8a0066 1.5px,transparent 2px) 0 0/9px 9px,radial-gradient(circle,#fff 8%,var(--yellow) 48%)}
+@media (prefers-reduced-motion:no-preference){
+  #count{animation:slam .6s cubic-bezier(.2,1.7,.4,1) .4s backwards,throb 1.6s ease-in-out 1s infinite}
+  #count::before,#count::after{animation:boil .5s steps(1) infinite}
+}
+@keyframes slam{from{opacity:0;transform:scale(3) rotate(25deg)}}
+@keyframes throb{50%{transform:rotate(-3deg) scale(1.08)}}
+@keyframes boil{50%{transform:rotate(5deg) scale(.97)}}
 #count:empty{display:none}
 article,details,.scroll{border:3px solid var(--line);border-radius:0;box-shadow:6px 6px 0 var(--line)}
 .pic{background:radial-gradient(#0003 25%,transparent 28%) 0 0/12px 12px,var(--red);border-bottom:3px solid var(--line);text-shadow:3px 3px 0 #17152b}
