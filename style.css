@@ -49,3 +49,31 @@ nav a[aria-current]:hover{background:var(--red)}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
 @keyframes dots{to{background-position:16px 16px,0 0}}
+
+:root{--line:#17152b;--sky:#3ec1f3}
+@media (prefers-color-scheme:dark){:root{--line:#8d88bd}}
+body{background:radial-gradient(#8883 1.2px,transparent 1.6px) 0 0/14px 14px,var(--bg)}
+nav{border-bottom:4px solid var(--yellow)}
+h1,h2{letter-spacing:.06em}
+main>h1,main>h2{display:table;background:var(--yellow);color:#17152b;border:3px solid var(--line);box-shadow:5px 5px 0 var(--red);padding:.15em .6em .05em;transform:rotate(-1.5deg)}
+.hero{border:4px solid var(--line);border-radius:0;box-shadow:10px 10px 0 var(--red);background:radial-gradient(#fff2 20%,transparent 22%) 0 0/16px 16px,repeating-conic-gradient(from 0deg at 50% 40%,#2b2756 0 7deg,#17152b 7deg 14deg)}
+.hero h1{-webkit-text-stroke:3px #000;paint-order:stroke fill;transform:rotate(-3deg)}
+#count{display:grid;place-items:center;width:11rem;aspect-ratio:1;margin:1rem auto;padding:2rem;background:var(--yellow);color:#17152b;font:1.7rem/1.05 Bangers,sans-serif;clip-path:polygon(50% 0,61% 15%,79% 7%,80% 27%,100% 32%,86% 48%,98% 65%,78% 69%,76% 91%,59% 82%,47% 100%,36% 83%,17% 91%,18% 70%,0 63%,13% 48%,2% 30%,22% 27%,23% 8%,40% 16%)}
+#count:empty{display:none}
+article,details,.scroll{border:3px solid var(--line);border-radius:0;box-shadow:6px 6px 0 var(--line)}
+.pic{background:radial-gradient(#0003 25%,transparent 28%) 0 0/12px 12px,var(--red);border-bottom:3px solid var(--line);text-shadow:3px 3px 0 #17152b}
+article:nth-child(3n+2) .pic{background-color:#1673a5}
+article:nth-child(3n) .pic{background-color:#6b3fc4}
+article h3{font:400 1.5rem Bangers,sans-serif;letter-spacing:.05em}
+article:hover{box-shadow:9px 11px 0 var(--red)}
+th{background:var(--red)}
+.btn{border:3px solid #000;border-radius:0;box-shadow:4px 4px 0 #000;font:400 1.4rem Bangers,sans-serif;letter-spacing:.06em}
+input,select{border:2px solid var(--line);border-radius:0}
+footer{border-top:4px solid var(--yellow)}
+.menu{display:none}
+@media (max-width:720px){
+  .menu{display:block;margin:.6rem .8rem .6rem auto;background:var(--yellow);color:#17152b;border:3px solid #000;font:400 1.3rem Bangers,sans-serif;padding:.2rem 1rem;cursor:pointer}
+  nav.folds{flex-direction:column;flex-wrap:nowrap}
+  nav.folds a{display:none;text-align:center}
+  nav.folds.open a{display:block}
+}
