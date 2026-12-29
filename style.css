@@ -76,7 +76,7 @@ footer{text-align:center;padding:1.8rem 1rem;margin-top:3rem;background:var(--ca
   #count::before,#count::after{animation:twinkle .9s steps(2) infinite}
   #count::after{animation-delay:.45s}
   article,details,.btn,nav a{transition:transform .2s,background-color .2s}
-  article:hover{transform:translateY(-6px) rotate(-.5deg)}
+  article:hover{transform:translateY(-6px)}
   details:hover{transform:translateX(6px)}
   details[open] p{animation:rise .3s ease-out}
   .btn:hover{transform:scale(1.07)}
