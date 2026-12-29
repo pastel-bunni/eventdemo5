@@ -17,3 +17,18 @@ document.querySelectorAll('form').forEach(form => form.addEventListener('submit'
   note.textContent = `${form.dataset.done} This is a demo, so nothing was sent.`;
   form.reset();
 }));
+
+const nav = document.querySelector('nav');
+const menu = document.createElement('button');
+menu.type = 'button';
+menu.className = 'menu';
+const setMenu = open => {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+  menu.textContent = open ? 'Close' : 'Menu';
+};
+nav.classList.add('folds');
+nav.prepend(menu);
+setMenu(false);
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
