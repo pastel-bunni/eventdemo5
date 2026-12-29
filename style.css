@@ -57,9 +57,31 @@ footer{text-align:center;padding:1.8rem 1rem;margin-top:3rem;background:var(--ca
 @media (max-width:720px) and (prefers-reduced-motion:no-preference){
   .folds .links{transition:translate .3s steps(6),visibility .3s}
 }
+#count{position:relative;isolation:isolate;display:grid;place-content:center;width:13rem;aspect-ratio:1;padding:2.8rem;margin:1rem auto;background:none;box-shadow:none;font-size:1.8rem;line-height:1.1;transform:rotate(-6deg);filter:drop-shadow(7px 7px 0 var(--pink))}
+#count:empty{display:none}
+#count::before,#count::after{content:"";position:absolute;inset:0;z-index:-1;background:#2b2149;clip-path:polygon(50.0% 0.0%,59.3% 15.2%,73.0% 10.2%,75.5% 24.5%,93.3% 25.0%,84.8% 40.7%,97.0% 50.0%,84.8% 59.3%,93.3% 75.0%,75.5% 75.5%,72.5% 89.0%,59.3% 84.8%,50.0% 100.0%,40.7% 84.8%,26.5% 90.7%,24.5% 75.5%,7.6% 74.5%,15.2% 59.3%,4.0% 50.0%,15.2% 40.7%,6.7% 25.0%,24.5% 24.5%,26.5% 9.3%,40.7% 15.2%)}
+#count::after{inset:6px;background:radial-gradient(circle,#fff 8%,var(--butter) 48%)}
+.hero{background:radial-gradient(#fff9 20%,transparent 22%) 0 0/16px 16px,linear-gradient(var(--sky) 0 55%,#c8e7ff 55% 72%,var(--mint) 72%)}
+
 @media (prefers-reduced-motion:no-preference){
-  #count{animation:hop 1.2s steps(2) infinite}
-  article{transition:translate .15s steps(3)}
-  article:hover{translate:0 -8px}
+  main>*{animation:rise .5s ease-out backwards}
+  main>:nth-child(2){animation-delay:.08s}
+  main>:nth-child(3){animation-delay:.16s}
+  main>:nth-child(n+4){animation-delay:.24s}
+  .hero{animation:dots 3s linear infinite}
+  .hero h1{animation:pop .7s cubic-bezier(.2,1.6,.4,1) .15s backwards}
+  #count{animation:slam .6s cubic-bezier(.2,1.7,.4,1) .4s backwards,throb 1.6s ease-in-out 1s infinite}
+  #count::before,#count::after{animation:boil .5s steps(1) infinite}
+  article,details,.btn,nav a{transition:transform .2s,background-color .2s}
+  article:hover{transform:translateY(-6px) rotate(-.5deg)}
+  details:hover{transform:translateX(6px)}
+  details[open] p{animation:rise .3s ease-out}
+  .btn:hover{transform:scale(1.07)}
+  nav a:hover{transform:translateY(-2px)}
 }
-@keyframes hop{50%{translate:0 -8px}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
+@keyframes dots{to{background-position:16px 16px,0 0}}
+@keyframes slam{from{opacity:0;transform:scale(3) rotate(25deg)}}
+@keyframes throb{50%{transform:rotate(-3deg) scale(1.08)}}
+@keyframes boil{50%{transform:rotate(5deg) scale(.97)}}
